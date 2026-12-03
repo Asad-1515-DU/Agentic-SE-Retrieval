@@ -1,7 +1,7 @@
 # Decision record
 
-Name:
-Roll:
+Name: Asad Al Mahmud
+Roll: 1515
 Repository URL: https://github.com/Asad-1515-DU/Agentic-SE-Retrieval
 
 ## Baseline
