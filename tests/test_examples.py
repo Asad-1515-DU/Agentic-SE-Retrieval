@@ -27,3 +27,12 @@ def test_bangla_slice_does_not_get_worse(retriever):
     MIN = 0.90
     bangla = [q for q in load_queries("visible.jsonl") if q["slice"] == "bangla"]
     assert evaluate(retriever, bangla, k=10).recall >= MIN
+
+
+# My test: date questions must stay good, and the partly replaced midterm schedule must stay findable.
+def test_date_questions_and_partly_replaced_schedule(retriever):
+    date = [q for q in load_queries("visible.jsonl") if q["slice"] == "date"]
+    assert evaluate(retriever, date, k=10).recall >= 0.80
+    # IIT-2026-117 only moves CSE 4115, so the CSE 4101 date exists only in IIT-2026-088.
+    top3 = [h["doc_id"] for h in retriever.search("CSE 4101 midterm date", user_role="student", k=3)]
+    assert "IIT-2026-088" in top3
